@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b2c">
+<title>A Little Universe for Mikimouse ✦</title>
+<style>
+:root{--ink:#f8f4ff;--muted:#c9c5e8;--pink:#ffb8df;--lav:#c7b9ff;--gold:#ffe6a7;--panel:rgba(24,25,72,.68)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 18% 15%,#34245f 0,transparent 36%),radial-gradient(ellipse at 82% 40%,#1b3970 0,transparent 38%),linear-gradient(145deg,#07091e,#10143b 55%,#090b25);min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(920px,92%);margin:auto}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:60px 0 48px;position:relative}
+.orbit{width:150px;height:150px;border:1px solid #c9baff70;border-radius:50%;display:grid;place-items:center;margin:0 auto 28px;position:relative;box-shadow:0 0 55px #b69cff30}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffc8e566;border-radius:50%;inset:13px;transform:rotate(-28deg) scaleX(1.5)}
+.orbit:after{inset:-8px;transform:rotate(38deg) scaleX(.72)}
+.moon{font-size:62px;filter:drop-shadow(0 0 18px #ffe4a9)}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(42px,9vw,78px);font-weight:normal;line-height:1.02;margin:14px 0;color:#fff4ff;text-shadow:0 0 30px #c3aaff65}
+h1 span{color:var(--pink);font-style:italic}
+.lead{font-size:clamp(17px,3vw,21px);line-height:1.65;color:var(--muted);max-width:620px;margin:0 auto 28px}
+.btn{border:1px solid #d8c8ff88;border-radius:999px;padding:13px 22px;background:linear-gradient(110deg,#a78bfa44,#f3a6d544);color:white;box-shadow:0 8px 30px #05051e80;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:linear-gradient(110deg,#a78bfa70,#f3a6d570)}
+.btn.secondary{background:#ffffff0c}
+.scroll{margin-top:45px;color:#aaa5d2;font:11px Arial,sans-serif;letter-spacing:.2em}
+section{padding:78px 0}
+.section-title{text-align:center;font-size:clamp(30px,6vw,43px);font-weight:normal;margin:0 0 12px}
+.section-sub{text-align:center;color:var(--muted);line-height:1.6;margin:0 auto 34px;max-width:590px}
+.card{background:var(--panel);border:1px solid #d9caff30;border-radius:22px;padding:clamp(20px,5vw,34px);box-shadow:0 18px 60px #03051c55;backdrop-filter:blur(12px)}
+.note-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.note{min-height:130px;text-align:left;border:1px solid #d9caff35;background:#ffffff0b;color:var(--ink);border-radius:16px;padding:18px;transition:.2s}
+.note:hover{background:#ffffff16;transform:translateY(-3px)}
+.note b{display:block;color:var(--pink);font-size:17px;font-weight:normal;margin-bottom:9px}
+.note span{color:var(--muted);font-size:14px;line-height:1.5}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.photo{aspect-ratio:4/5;border:1px dashed #c9baff88;border-radius:16px;background:linear-gradient(145deg,#ffffff12,#b9a0ff12);display:grid;place-items:center;overflow:hidden;position:relative;text-align:center;color:#d5ccef;padding:10px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .placeholder{font-size:13px;line-height:1.5}
+.photo input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.small{font:12px Arial,sans-serif;color:#aaa5cf;line-height:1.5}
+.envelope-area{text-align:center}
+.envelope{margin:28px auto 14px;width:min(310px,85vw);height:190px;position:relative;border:1px solid #f8c8e877;border-radius:9px;background:linear-gradient(145deg,#e7b6df,#a99ae8);box-shadow:0 18px 45px #02031980;display:grid;place-items:center;color:#33224e;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(34deg,transparent 49.5%,#fff5 50%,transparent 50.5%),linear-gradient(-34deg,transparent 49.5%,#fff5 50%,transparent 50.5%)}
+.seal{z-index:1;border:1px solid #fff9;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:#bd78a8;color:white;font-size:22px;box-shadow:0 3px 15px #58315d66}
+.letter{display:none;text-align:left;line-height:1.85;color:#eee9ff;margin-top:24px;white-space:pre-line}
+.letter.open{display:block;animation:rise .7s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.quiz{max-width:620px;margin:auto;text-align:center}
+.quiz-question{font-size:22px;margin:12px 0 20px}
+.quiz-options{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.quiz-options button{border:1px solid #d8c8ff66;background:#ffffff0b;color:white;border-radius:999px;padding:11px 16px}
+#quizResult{min-height:30px;color:var(--pink);margin-top:20px;line-height:1.6}
+.footer{text-align:center;padding:42px 0 65px;color:#aaa5d0;font-size:14px}
+.footer .star{color:var(--gold);font-size:22px}
+.edit-tip{border:1px solid #ffe6a733;background:#ffe6a70b;border-radius:14px;padding:14px 16px;color:#e6ddff;font:13px Arial,sans-serif;line-height:1.6}
+@media(max-width:620px){.note-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}section{padding:58px 0}.hero{min-height:92svh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="hero wrap">
+  <div>
+    <div class="orbit"><div class="moon">☾</div></div>
+    <div class="eyebrow">A tiny universe made just for</div>
+    <h1>Happy Birthday,<br><span>Mikimouse</span></h1>
+    <p class="lead">Some people make the ordinary days feel a little brighter. Today, this little corner of the universe is all yours.</p>
+    <button class="btn" onclick="document.querySelector('#little-things').scrollIntoView({behavior:'smooth'})">Enter your universe ✦</button>
+    <div class="scroll">SCROLL TO EXPLORE · ✧</div>
+  </div>
+</header>
+
+<main>
+<section id="little-things">
+  <div class="wrap">
+    <h2 class="section-title">A few little things</h2>
+    <p class="section-sub">A birthday is a good excuse to remind someone of the lovely things they bring into the world.</p>
+    <div class="note-grid">
+      <div class="note"><b>✦ Your kindness</b><span>The little ways you care can mean more than you realise.</span></div>
+      <div class="note"><b>☾ Your laughter</b><span>It has a way of making even a regular day feel lighter.</span></div>
+      <div class="note"><b>✧ Your own way</b><span>There is something special about the way you see the world.</span></div>
+      <div class="note"><b>♡ Just being you</b><span>You don't need to do anything extraordinary to be appreciated.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title">Little moments, kept close</h2>
+    <p class="section-sub">Add your favourite photos to make this page truly yours. Tap a frame to choose a picture from your phone.</p>
+    <div class="gallery">
+      <label class="photo"><span class="placeholder">✧<br>Add a favourite photo</span><input type="file" accept="image/*" aria-label="Add first photo" onchange="showPhoto(this)"></label>
+      <label class="photo"><span class="placeholder">☾<br>Add another memory</span><input type="file" accept="image/*" aria-label="Add second photo" onchange="showPhoto(this)"></label>
+      <label class="photo"><span class="placeholder">♡<br>Add a happy moment</span><input type="file" accept="image/*" aria-label="Add third photo" onchange="showPhoto(this)"></label>
+    </div>
+    <p class="small" style="text-align:center;margin-top:13px">Photos are displayed on this device only; they are not uploaded anywhere.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap envelope-area">
+    <h2 class="section-title">A little note for you</h2>
+    <p class="section-sub">There's a message tucked inside this envelope. Open it whenever you're ready.</p>
+    <button class="envelope" id="envelope" aria-label="Open the birthday letter" onclick="openLetter()"><span class="seal">♡</span></button>
+    <button class="btn secondary" onclick="openLetter()">Open your letter</button>
+    <article class="card letter" id="letter">Dear Mikimouse,
+
+I hope this new year brings you peaceful days, unexpected happiness, and plenty of reasons to smile.
+
+I just wanted you to know that I genuinely appreciate having you in my life. Your presence has made more moments memorable than you might guess.
+
+Maybe I don't always say it out loud, but you are someone I think of with a little extra warmth. No expectations, no pressure — just a sincere wish for you to be happy and to keep being wonderfully yourself.
+
+Have the loveliest birthday.
+
+— Someone who is glad to know you ✦</article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title">One tiny birthday quiz</h2>
+    <p class="section-sub">Just for a little smile. Choose the answer that feels right.</p>
+    <div class="card quiz">
+      <div class="eyebrow">Question 01 · A birthday wish</div>
+      <div class="quiz-question">What should the universe send your way this year?</div>
+      <div class="quiz-options">
+        <button onclick="answer('A year full of laughter ✨')">More laughter ✨</button>
+        <button onclick="answer('New adventures and lovely surprises 🌙')">New adventures 🌙</button>
+        <button onclick="answer('Peace, confidence and happy little moments ♡')">Peace and happiness ♡</button>
+      </div>
+      <div id="quizResult" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer wrap">
+  <div class="star">✧ · ☾ · ✧</div>
+  <p>May your next trip around the sun be beautiful, Mikimouse.</p>
+  <p class="small">Made with care, just for your birthday.</p>
+</footer>
+<script>
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(180,Math.floor(innerWidth/5))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random()*.65+.2,s:Math.random()*.012+.003}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of stars){p.a+=p.s;if(p.a>.9||p.a<.15)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(238,225,255,${p.a})`;ctx.fill()}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+function openLetter(){const l=document.getElementById('letter');l.classList.add('open');document.getElementById('envelope').style.transform='scale(.96)';l.scrollIntoView({behavior:'smooth',block:'center'})}
+function answer(msg){document.getElementById('quizResult').textContent=msg+' — and you deserve every bit of it.'}
+function showPhoto(input){if(!input.files||!input.files[0])return;const file=input.files[0];if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=e=>{const box=input.parentElement;let img=box.querySelector('img');if(!img){img=document.createElement('img');box.appendChild(img)}img.src=e.target.result;box.querySelector('.placeholder').style.display='none'};reader.readAsDataURL(file)}
+</script>
+</body>
+</html>
